@@ -114,8 +114,8 @@ from `main`. Package-manager pins are also allowed where published. At the cut,
 per-crate tags become the supported dependency form. Existing tags remain; check
 the latest tag before choosing a version.
 
-When your program uses a type from one repository directly and through another
-repository, pin both references to the exact same revision for that type. Cargo
+When your program uses a type directly and through another Git dependency, use
+the same Git URL and full revision for that dependency in both places. Cargo
 treats a `tag` and a `rev` as different sources, even when both point to the
 same commit.
 
