@@ -107,6 +107,29 @@ tl-parse is the front end of the family: it reads text into the types that tl-sy
   <img alt="The TL crates. tl-syntax defines the formula graph, profiles and signal catalog, and tl-parse, tl-oracle, tl-mltl, tl-rewrite and filament-mltl all depend on it. tl-rewrite depends on tl-mltl. filament-mltl depends on tl-mltl and filament-observation, and is the single bridge to Filament. Dashed lines are development-only: tl-mltl and tl-rewrite test against tl-oracle, and tl-rewrite tests against tl-parse." src="docs/images/tl-stack-light.svg">
 </picture>
 
+## Dependency versions and shared types
+
+Before the alpha cut, pin Agent IX Git dependencies to full commit revisions
+from `main`. Package-manager pins are also allowed where published. At the cut,
+per-crate tags become the supported dependency form. Existing tags remain; check
+the latest tag before choosing a version.
+
+When your program uses a type directly and through another Git dependency, use
+the same Git URL and full revision for that dependency in both places. Cargo
+treats a `tag` and a `rev` as different sources, even when both point to the
+same commit.
+
+```toml
+[dependencies.tl-syntax]
+git = "https://github.com/agent-ix/tl-syntax"
+rev = "9607722f24ac1978b5e0e0ceeb0cb2a828e10177"
+features = ["serde"]
+
+[dependencies.tl-parse]
+git = "https://github.com/agent-ix/tl-parse"
+rev = "6e256a6458308efe2ffcf1cd4f0db24dbbca8a15"
+```
+
 ## Building and testing
 
 ```sh
